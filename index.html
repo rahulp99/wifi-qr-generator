@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate QR codes for your Wi-Fi network instantly and securely.">
+    <title>Wi-Fi QR Code Generator</title>
+    <!-- Google Fonts: Outfit for a premium, modern feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Wi-Fi QR Generator</h1>
+            <p>Share your network securely and instantly.</p>
+        </header>
+
+        <main class="card glass-panel">
+            <form id="wifi-form" class="wifi-form">
+                <div class="input-group">
+                    <label for="ssid">Network Name (SSID)</label>
+                    <input type="text" id="ssid" placeholder="e.g. MyHomeWiFi" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label for="security">Security Type</label>
+                    <div class="select-wrapper">
+                        <select id="security">
+                            <option value="WPA">WPA / WPA2 / WPA3 (Standard)</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">Open (No Password)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group" id="password-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter network password" required>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="hidden">
+                    <label for="hidden">Hidden Network</label>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    <span>Generate QR Code</span>
+                </button>
+            </form>
+
+            <div id="qr-result" class="qr-result hidden">
+                <div id="qrcode" class="qrcode-container"></div>
+                <p class="qr-instructions">Scan with your camera to connect</p>
+                <button id="download-btn" class="download-btn">Download QR Image</button>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Secure Client-Side Generation. No credentials are stored.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
